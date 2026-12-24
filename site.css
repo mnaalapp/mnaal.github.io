@@ -1,0 +1,13 @@
+@font-face{font-family:Anek;src:url(app/fonts/ml.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0964-0965,U+0D00-0D7F,U+200C-200D,U+25CC}
+@font-face{font-family:Anek;src:url(app/fonts/latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#16181d,#f1f2f0);--mute:light-dark(#4f5754,#b3bab6);--line:light-dark(#d5dad7,#3a4043);--green:light-dark(#0a5c46,#6fd3b3);--hd:#f0a868;--hdink:#2b1608}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Anek,"Noto Sans Malayalam",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-stretch:84%;font-weight:800;line-height:1.12}a{color:var(--green)}
+.w{max-width:1000px;margin:auto;padding:0 20px}
+.top{background:var(--hd);color:var(--hdink)}.top a{color:inherit}
+.bar{display:flex;align-items:center;gap:10px;padding-block:12px;font-size:20px;font-weight:800;text-decoration:none}.bar svg{width:34px;height:34px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+.b.m{background:#0a5c46;border-color:#0a5c46;color:#fff!important}.top .b.m{background:#2b1608;border-color:#2b1608}
+.r{display:flex;gap:10px;flex-wrap:wrap}.mute{color:var(--mute)}.s{font-size:15px}
+section{padding-block:32px;border-bottom:1px solid var(--line)}section h2{font-size:27px;margin-bottom:12px}section p+p,section p+ol,section ol+p{margin-top:12px}ol,ul{padding-left:22px}li+li{margin-top:7px}
+footer{padding-block:22px}:focus-visible{outline:3px solid var(--green);outline-offset:2px}

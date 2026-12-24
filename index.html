@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F0A868"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Add this day to M Naal</title>
+<meta property="og:title" content="A day shared from M Naal"><meta property="og:description" content="Tap to see it and add it as a yearly reminder."><meta property="og:image" content="https://mnaal.github.io/app/icon-512.png">
+<link rel="icon" href="../app/icon.svg"><link rel="stylesheet" href="../site.css">
+<style>.card{max-width:520px;margin:auto;padding:26px 20px 34px}.card h1{font-size:36px;overflow-wrap:anywhere}.big{font-size:24px;font-weight:700}.g{color:var(--green);font-size:21px;font-weight:700}.st{display:grid;gap:10px;margin-top:22px}main.w{max-width:560px}[hidden]{display:none!important}</style></head><body>
+<header class="top"><div class="w"><a class="bar" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="50 40 420 420" aria-hidden="true"><g transform="translate(55.3 432) scale(0.2350 -0.2350)"><path d="M252.234375 222.2470703125H1286.64453125L1345.63623046875 0H127.2216796875ZM743.59423828125 960.7822265625Q557.498046875 960.7822265625 474.85791015625 875.17138671875Q392.2177734375 789.560546875 392.2177734375 592.2509765625V0H105.1923828125V592.2509765625Q105.1923828125 895.4267578125 264.353515625 1049.77197265625Q423.5146484375 1204.1171875 743.59423828125 1204.1171875Q1064.673828125 1204.1171875 1223.213623046875 1049.650634765625Q1381.75341796875 895.18408203125 1381.75341796875 591.2509765625V0H1092.970703125V592.2509765625Q1092.970703125 787.560546875 1004.679931640625 874.17138671875Q916.38916015625 960.7822265625 743.59423828125 960.7822265625ZM918.703125 624.736328125V606.794921875Q918.703125 516.5146484375 892.897705078125 436.1904296875Q867.09228515625 355.8662109375 819.602783203125 289.862060546875Q772.11328125 223.85791015625 706.56103515625 175.673828125L455.9833984375 219.2763671875Q505.96240234375 267.1884765625 544.407958984375 328.81396484375Q582.853515625 390.439453125 604.765625 461.7490234375Q626.677734375 533.05859375 626.677734375 609.794921875V626.736328125Q626.677734375 701.35546875 595.61083984375 748.95166015625Q564.5439453125 796.5478515625 491.322265625 796.5478515625Q464.56494140625 796.5478515625 437.458251953125 789.033203125Q410.3515625 781.5185546875 383.62353515625 764.24658203125L422.7783203125 918.65673828125Q463.59423828125 937.443359375 504.788818359375 944.71533203125Q545.9833984375 951.9873046875 581.0419921875 951.9873046875Q744.615234375 951.9873046875 831.6591796875 866.167236328125Q918.703125 780.34716796875 918.703125 624.736328125Z" fill="currentColor"/></g><path d="M394 58c7 44 19 56 63 63-44 7-56 19-63 63-7-44-19-56-63-63 44-7 56-19 63-63z" fill="currentColor"/></svg> M Naal</a></div></header>
+<main class="card"><div id="ok" hidden><p class="mute" id="type"></p><h1 id="name"></h1><p class="g" id="rule" style="margin-top:8px"></p><p class="big" id="next" style="margin-top:4px"></p>
+<div class="st"><a class="b m" id="open">Open in M Naal</a><a class="b" id="web">Add in the web version</a><button class="b" id="ics">Add to my phone calendar</button></div>
+<p class="s mute" id="hint" style="margin-top:18px">Don't have the app? <a href="../#install">Get M Naal for Android</a>, then tap the link in your message again.</p></div>
+<div id="bad" hidden><h1>This link is not complete</h1><p style="margin:12px 0 20px">Part of it may be missing. Ask the sender to share the day again, or paste the whole message in M Naal under <b>My days</b>.</p><a class="b m" href="../">Go to M Naal</a></div>
+<noscript><h1>Please turn on JavaScript</h1><p>The day is read on your own device, so this page needs it.</p></noscript></main>
+<script src="../app/astronomy.min.js"></script><script src="../app/engine.js"></script><script src="../app/share.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const show = () => {
+  const d = Share.decode(location.hash); $('ok').hidden = !d; $('bad').hidden = !!d; if (!d) return;
+  const code = /MN1[\w-]+/.exec(location.hash)[0], days = Kollam.nextDates(d, Share.now(), 10), android = /Android/i.test(navigator.userAgent);
+  $('type').textContent = Share.ML[d.type]; $('name').textContent = d.name; $('rule').textContent = Share.rule(d) + ', every year'; $('next').textContent = 'Next: ' + Share.long(days[0].n);
+  $('open').hidden = !android; $('web').classList.toggle('m', !android); $('hint').hidden = !android;
+  $('open').href = 'intent://add#' + 'Intent;scheme=mnaal;package=app.mnaal;S.code=' + code + ';S.browser_fallback_url=' + encodeURIComponent(Share.SITE + '#install') + ';end';
+  $('web').href = '../app/#' + code;
+  $('ics').onclick = () => {
+    const day = (n) => { const x = Kollam.fromDayNo(n); return x.y + String(x.m).padStart(2, '0') + String(x.d).padStart(2, '0'); }, t = (s) => s.replace(/([\\;,])/g, '\\$1').replace(/[\r\n]+/g, ' ');
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//M Naal//EN'], stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), id = code.slice(-24);
+    for (const h of days) L.push('BEGIN:VEVENT', 'UID:' + id + day(h.n) + '@mnaal', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + day(h.n), 'DTEND;VALUE=DATE:' + day(h.n + 1), 'SUMMARY:' + t(d.name + ', ' + Share.ML[d.type]), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:M Naal', 'TRIGGER:-PT18H', 'END:VALARM', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:M Naal', 'TRIGGER:PT6H', 'END:VALARM', 'END:VEVENT');
+    L.push('END:VCALENDAR'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n') + '\r\n'], { type: 'text/calendar' })); a.download = 'm-naal-day.ics'; a.click();
+  };
+};
+addEventListener('hashchange', show); show();
+}
+</script></body></html>
